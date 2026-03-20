@@ -1,20 +1,14 @@
-# Use the official Ubuntu image
-FROM apache:latest
+# Use the lightweight stable version of Nginx
+FROM nginx:stable-alpine
 
-# Avoid prompts from apt
-ENV DEBIAN_FRONTEND=noninteractive
+# Remove the default Nginx welcome page
+RUN rm /usr/share/nginx/html/index.html
 
-# Install Apache (httpd)
-RUN apt-get update && \
-    apt-get install -y apache2 && \
-    apt-get clean && \
-    rm -rf /var/lib/apt/lists/*
+# Copy your custom index.html to the Nginx html directory
+COPY index.html /usr/share/nginx/html/index.html
 
-# Copy local index.html to the web root
-COPY index.html /var/www/Docker-file/html/index.html
-
-# Expose port 80 for the web server
+# Expose port 80 to the outside world
 EXPOSE 80
 
-# Start Apache in the foreground to keep the container alive
-CMD ["apachectl", "-D", "FOREGROUND"]
+# Start Nginx and keep it running in the foreground
+CMD ["nginx", "-g", "daemon off;"]
