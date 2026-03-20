@@ -1,5 +1,5 @@
 # Use the official Ubuntu image
-FROM apche:latest
+FROM apache:latest
 
 # Avoid prompts from apt
 ENV DEBIAN_FRONTEND=noninteractive
