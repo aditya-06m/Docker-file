@@ -1,5 +1,5 @@
 # Use the official Ubuntu image
-FROM nginx:alpine
+FROM apche:latest
 
 # Avoid prompts from apt
 ENV DEBIAN_FRONTEND=noninteractive
